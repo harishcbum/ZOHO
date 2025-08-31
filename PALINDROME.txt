@@ -1,0 +1,51 @@
+import java.util.*;
+
+public class PalindromeCheck {
+
+    static void solve(String s) {
+        int l = 0, r = s.length() - 1;
+        boolean isPal = true;
+
+        while (l < r) {
+            char cl = s.charAt(l);
+            char cr = s.charAt(r);
+
+            // Skip non-alphabetic characters
+            if (!Character.isLetter(cl)) {
+                l++;
+                continue;
+            }
+            if (!Character.isLetter(cr)) {
+                r--;
+                continue;
+            }
+
+            // Normalize to lowercase
+            cl = Character.toLowerCase(cl);
+            cr = Character.toLowerCase(cr);
+
+            if (cl != cr) {
+                isPal = false;
+                break;
+            }
+            l++;
+            r--;
+        }
+
+        if (isPal) System.out.println("Palindrome");
+        else System.out.println("Not Palindrome");
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String line = sc.nextLine();
+        solve(line);
+        sc.close();
+    }
+}
+
+/*
+This program checks if a string is a palindrome 
+ignoring case, spaces, and non-alphabetic characters.
+*/
+

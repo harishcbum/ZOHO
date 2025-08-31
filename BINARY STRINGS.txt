@@ -1,0 +1,38 @@
+import java.util.*;
+
+public class BinaryAddition {
+    
+    static void solve(String s1, String s2) {
+        int i = s1.length() - 1, j = s2.length() - 1, carry = 0;
+        StringBuilder ans = new StringBuilder();
+
+        while (i >= 0 || j >= 0 || carry > 0) {
+            int b1 = (i >= 0) ? s1.charAt(i) - '0' : 0;
+            int b2 = (j >= 0) ? s2.charAt(j) - '0' : 0;
+
+            int sum = b1 + b2 + carry;
+
+            ans.append(sum % 2);
+            carry = sum / 2;
+
+            i--; 
+            j--;
+        }
+
+        ans.reverse(); // reverse to get correct binary string
+        System.out.println(ans.toString());
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s1 = sc.next();
+        String s2 = sc.next();
+        solve(s1, s2);
+        sc.close();
+    }
+}
+
+/*
+This program adds two binary strings and prints their sum as a binary string.  
+It processes from right to left, handles carry, and reverses the result at the end.  
+*/

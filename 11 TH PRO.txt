@@ -1,0 +1,46 @@
+
+import java.util.*;
+
+public class Main {
+
+    // Handles multiple missing numbers
+    static void solve(int[] arr, int n) {
+        boolean[] seen = new boolean[n + 1];
+
+        for (int num : arr) {
+            if (num <= n) seen[num] = true;  // mark present
+        }
+
+        List<Integer> missing = new ArrayList<>();
+        for (int i = 0; i <= n; i++) {
+            if (!seen[i]) {
+                missing.add(i);
+            }
+        }
+
+        // Print result
+        for (int x : missing) {
+            System.out.print(x + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int m = sc.nextInt(); // array length
+        int[] arr = new int[m];
+        for (int i = 0; i < m; i++) arr[i] = sc.nextInt();
+
+        // Case 1: n not given → assume n = m (single missing)
+        // Case 2: user gives n → check explicitly
+        if (sc.hasNextInt()) {
+            int n = sc.nextInt();   // explicit n
+            solve(arr, n);
+        } else {
+            int n = m;              // default assumption
+            solve(arr, n);
+        }
+    }
+}
+

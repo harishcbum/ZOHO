@@ -1,0 +1,55 @@
+import java.util.*;
+
+public class SecondLargestElement {
+    
+    static void solve(int[] nums, int n) {
+        if (n <= 1) {
+            System.out.println(-1);
+            return;
+        }
+
+        // Find largest and second largest distinct
+        Integer largest = null, second = null;
+
+        for (int num : nums) {
+            if (largest == null || num > largest) {
+                second = largest;
+                largest = num;
+            } else if (num != largest && (second == null || num > second)) {
+                second = num;
+            }
+        }
+
+        // If all elements are equal
+        boolean allEqual = true;
+        for (int num : nums) {
+            if (num != nums[0]) {
+                allEqual = false;
+                break;
+            }
+        }
+
+        if (allEqual) {
+            System.out.println(nums[0]);
+        } else if (second == null) {
+            System.out.println(-1);
+        } else {
+            System.out.println(second);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();
+
+        solve(arr, n);
+        sc.close();
+    }
+}
+
+/*
+This program finds the second largest distinct element in an array.  
+Special rules: if array length ≤1 → -1, if all equal → return that element.  
+*/

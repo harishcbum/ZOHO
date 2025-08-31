@@ -1,0 +1,43 @@
+import java.util.*;
+
+public class StringMismatch {
+    
+    static void solve(String A, String B) {
+        int n = A.length();
+        StringBuilder partA = new StringBuilder();
+        StringBuilder partB = new StringBuilder();
+
+        for (int i = 0; i < n; i++) {
+            char a = A.charAt(i), b = B.charAt(i);
+
+            if (a != b) {
+                partA.append(a);
+                partB.append(b);
+            } else {
+                if (partA.length() > 0) {
+                    System.out.println(partA.toString() + "_" + partB.toString());
+                    partA.setLength(0);
+                    partB.setLength(0);
+                }
+            }
+        }
+
+        if (partA.length() > 0) {
+            System.out.println(partA.toString() + "_" + partB.toString());
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String A = sc.next();
+        String B = sc.next();
+        solve(A, B);
+        sc.close();
+    }
+}
+
+/*
+This program prints mismatch blocks between two equal-length strings.  
+Each mismatch substring from A and B is shown as Ablock_Bblock in order.  
+*/
+
